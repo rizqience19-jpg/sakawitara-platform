@@ -782,7 +782,7 @@ function salju(t){for(let i=0;i<24;i++){const x=random(i)*450,y=((t*30+random(i+
 function meterTeman(v,y=118){const x=40,w=170;rr(x-10,y-26,w+20,48,14,'rgba(255,255,255,.75)');tx('PERTEMANAN',x+w/2,y-12,12,'#5a4a7a',900);rr(x,y,w,14,7,'rgba(0,0,0,.12)');
   const gr=g.createLinearGradient(x,0,x+w,0);gr.addColorStop(0,'#ff5a5a');gr.addColorStop(.5,'#ffd24a');gr.addColorStop(1,'#5ad08a');rr(x+2,y+2,Math.max(10,(w-4)*v),10,5,gr);
   const ic=v<.25?'💔':v<.5?'😒':v<.8?'🙂':'🤝';g.font='22px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(ic,x+w+28,y+6)}
-const TEMAN={kenal:.95,sungkan:.65,pendam:.55,sindir:.25,marah:.08,salah3:.08,datang:.15,ternyata:.4,diam:.5,peluk:1};
+const TEMAN={kenal:.95,sungkan:.65,pendam:.55,sindir:.25,marah:.08,salah3:.08,datang:.15,diam:.5,peluk:1};
 function temanPrev(key){let i=KI(key)-1;while(i>=0&&TEMAN[SCRIPT[i][1]]==null)i--;return i<0?.95:TEMAN[SCRIPT[i][1]]}
 const SALAH={salah1:1,salah2:2,salah3:3};
 
