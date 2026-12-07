@@ -1,5 +1,5 @@
 export type OpeningStyle = "gerbang" | "amplop" | "lingkar";
-export type SceneStyle = "istana" | "joglo" | "sawah" | "purnama";
+export type SceneStyle = "istana" | "joglo" | "sawah" | "purnama" | "kelir";
 
 export type Template = {
   kind: "classic";
@@ -29,6 +29,16 @@ export type SceneTemplate = {
 export type AnyTemplate = Template | SceneTemplate;
 
 export const sceneTemplates: SceneTemplate[] = [
+  {
+    kind: "scene",
+    slug: "kelir-lawas",
+    name: "Kelir Lawas",
+    tagline: "Lukisan lama bernuansa mauve, wayang & gunungan — 3D Motion",
+    scene: "kelir",
+    openingLabel: "3D Motion · gunungan terpilin ala dalang",
+    titleAt: 3400,
+    unlockAt: 9800,
+  },
   {
     kind: "scene",
     slug: "pendopo-purnama",

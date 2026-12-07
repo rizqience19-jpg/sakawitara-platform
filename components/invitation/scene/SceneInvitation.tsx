@@ -9,6 +9,7 @@ import { CoverIstana, CoverJoglo, CoverSawah, Photo, SceneIstana, type ScenePhas
 import { A, Deco, Flock, SceneJogloImg, SceneSawahImg } from "./ImageScene";
 import { NotchFrame } from "./Frame";
 import { CoverPurnama, ScenePurnama } from "./Purnama";
+import { CoverKelir, KelirArch, KelirClosing, KelirCouple, KelirEvents, KelirInterlude, KelirTitle, SceneKelir } from "./Kelir";
 
 export default function SceneInvitation({ template, wedding, guest }: { template: SceneTemplate; wedding: Wedding; guest: string }) {
   const [phase, setPhase] = useState<ScenePhase>("cover");
@@ -105,8 +106,9 @@ export default function SceneInvitation({ template, wedding, guest }: { template
     }
   };
 
-  const Cover = { istana: CoverIstana, joglo: CoverJoglo, sawah: CoverSawah, purnama: CoverPurnama }[template.scene];
-  const Scene = { istana: SceneIstana, joglo: SceneJogloImg, sawah: SceneSawahImg, purnama: ScenePurnama }[template.scene];
+  const Cover = { istana: CoverIstana, joglo: CoverJoglo, sawah: CoverSawah, purnama: CoverPurnama, kelir: CoverKelir }[template.scene];
+  const Scene = { istana: SceneIstana, joglo: SceneJogloImg, sawah: SceneSawahImg, purnama: ScenePurnama, kelir: SceneKelir }[template.scene];
+  const kelir = template.scene === "kelir";
   /** ornamen PNG bergoyang di bagian konten (hanya tema berilustrasi) */
   const deco = template.scene !== "istana";
 
@@ -120,19 +122,36 @@ export default function SceneInvitation({ template, wedding, guest }: { template
 
       {phase !== "open" && <Cover wedding={wedding} guest={guest} phase={phase} onOpen={open} />}
 
-      <main className="sx-main">
-        <TitleCard wedding={wedding} panel={deco} />
-        <CoupleIntro wedding={wedding} deco={deco} />
-        <BrideGroom wedding={wedding} deco={deco} />
-        <SaveDate wedding={wedding} deco={deco} />
-        <EventCards wedding={wedding} />
-        <ExtraInfo wedding={wedding} />
-        <LoveStory wedding={wedding} deco={deco} />
-        <Moments wedding={wedding} />
-        <Gift wedding={wedding} deco={deco} />
-        <WishesBox wedding={wedding} />
-        <ThankYou wedding={wedding} deco={deco} />
-      </main>
+      {kelir ? (
+        <main className="sx-main">
+          <KelirTitle wedding={wedding} />
+          <KelirArch />
+          <KelirCouple wedding={wedding} />
+          <SaveDate wedding={wedding} deco={deco} />
+          <KelirInterlude />
+          <KelirEvents wedding={wedding} />
+          <ExtraInfo wedding={wedding} />
+          <LoveStory wedding={wedding} deco={deco} />
+          <Moments wedding={wedding} />
+          <Gift wedding={wedding} deco={deco} />
+          <WishesBox wedding={wedding} />
+          <KelirClosing wedding={wedding} />
+        </main>
+      ) : (
+        <main className="sx-main">
+          <TitleCard wedding={wedding} panel={deco} />
+          <CoupleIntro wedding={wedding} deco={deco} />
+          <BrideGroom wedding={wedding} deco={deco} />
+          <SaveDate wedding={wedding} deco={deco} />
+          <EventCards wedding={wedding} />
+          <ExtraInfo wedding={wedding} />
+          <LoveStory wedding={wedding} deco={deco} />
+          <Moments wedding={wedding} />
+          <Gift wedding={wedding} deco={deco} />
+          <WishesBox wedding={wedding} />
+          <ThankYou wedding={wedding} deco={deco} />
+        </main>
+      )}
 
       {wedding.musicUrl && (
         <>
