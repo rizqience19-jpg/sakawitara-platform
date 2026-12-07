@@ -9,7 +9,7 @@ import { CoverIstana, CoverJoglo, CoverSawah, Photo, SceneIstana, type ScenePhas
 import { A, Deco, Flock, SceneJogloImg, SceneSawahImg } from "./ImageScene";
 import { NotchFrame } from "./Frame";
 import { CoverPurnama, ScenePurnama } from "./Purnama";
-import { CoverKelir, KelirArch, KelirClosing, KelirCouple, KelirEvents, KelirInterlude, KelirTitle, SceneKelir } from "./Kelir";
+import { CoverKelir, KelirArch, KelirClosing, KelirCouple, KelirEvents, KelirTitle, SceneKelir } from "./Kelir";
 
 export default function SceneInvitation({ template, wedding, guest }: { template: SceneTemplate; wedding: Wedding; guest: string }) {
   const [phase, setPhase] = useState<ScenePhase>("cover");
@@ -128,7 +128,6 @@ export default function SceneInvitation({ template, wedding, guest }: { template
           <KelirArch />
           <KelirCouple wedding={wedding} />
           <SaveDate wedding={wedding} deco={deco} />
-          <KelirInterlude />
           <KelirEvents wedding={wedding} />
           <ExtraInfo wedding={wedding} />
           <LoveStory wedding={wedding} deco={deco} />

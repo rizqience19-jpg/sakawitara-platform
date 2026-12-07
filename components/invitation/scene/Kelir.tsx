@@ -22,18 +22,12 @@ function Img({ src, className, style, flip }: { src: string; className?: string;
 
 const CARD: CSSProperties = { backgroundImage: `url(${A}/kl-kartu.webp)` };
 
-/** Foto di dalam bingkai berbentuk gunungan (foto dipotong mengikuti bentuk bingkai). */
+/** Foto utuh (tidak dipotong) di bingkai lengkung bergaris emas. */
 export function GununganPhoto({ src, className = "" }: { src: string | null; className?: string }) {
-  const mask = `url(${A}/kl-bingkai-mask.webp)`;
   return (
     <div className={`kl-gphoto ${className}`}>
-      {src && (
-        <div className="kl-gphoto-in" style={{ WebkitMaskImage: mask, maskImage: mask }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt="" />
-        </div>
-      )}
-      <Img src="kl-bingkai" className="kl-gphoto-frame" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {src && <img src={src} alt="" />}
     </div>
   );
 }
@@ -48,12 +42,6 @@ export function SceneKelir() {
           <div className="kl-atap">
             <Img src="kl-atap" />
           </div>
-          <div className="kl-gk kl-gk-l">
-            <Img src="kl-gunungan-kecil" />
-          </div>
-          <div className="kl-gk kl-gk-r">
-            <Img src="kl-gunungan-kecil" />
-          </div>
         </div>
         <div className="kl-tree kl-tree-l">
           <Img src="kl-pohon" />
@@ -63,6 +51,13 @@ export function SceneKelir() {
         </div>
         <div className="kl-semak">
           <Img src="kl-semak" />
+        </div>
+        {/* gunungan kecil selalu di depan pohon & semak */}
+        <div className="kl-gk kl-gk-l">
+          <Img src="kl-gunungan-kecil" />
+        </div>
+        <div className="kl-gk kl-gk-r">
+          <Img src="kl-gunungan-kecil" />
         </div>
         <div className="kl-doves">
           <Img src="kl-merpati" />
@@ -115,16 +110,18 @@ export function KelirTitle({ wedding }: { wedding: Wedding }) {
   const url = `url(${A}/kl-gunungan.webp)`;
   return (
     <section id="sx-home" className="sx-title kl-title">
-      <div className="kl-big">
-        {Array.from({ length: STRIPS }).map((_, i) => {
-          const face = { backgroundImage: url, backgroundSize: `100% ${STRIPS * 100}%`, backgroundPosition: `0 ${(i / (STRIPS - 1)) * 100}%` };
-          return (
-            <div key={i} className="kl-strip" style={{ top: `${(i / STRIPS) * 100}%`, ["--lag" as string]: `${(STRIPS - 1 - i) * 45}ms` }}>
-              <i className="kl-f" style={face} />
-              <i className="kl-b" style={face} />
-            </div>
-          );
-        })}
+      <div className="kl-big-wrap">
+        <div className="kl-big">
+          {Array.from({ length: STRIPS }).map((_, i) => {
+            const face = { backgroundImage: url, backgroundSize: `100% ${STRIPS * 100}%`, backgroundPosition: `0 ${(i / (STRIPS - 1)) * 100}%` };
+            return (
+              <div key={i} className="kl-strip" style={{ top: `${(i / STRIPS) * 100}%`, ["--lag" as string]: `${(STRIPS - 1 - i) * 45}ms` }}>
+                <i className="kl-f" style={face} />
+                <i className="kl-b" style={face} />
+              </div>
+            );
+          })}
+        </div>
         <div className="kl-big-text">
           <span className="kt-a">Pernikahan</span>
           <span className="kt-b">{wedding.groom.nick}</span>
@@ -152,9 +149,6 @@ export function KelirArch() {
           </div>
         </div>
       </Reveal>
-      <div className="kl-wayang">
-        <Img src="kl-wayang" />
-      </div>
       <div className="kl-bird">
         <Img src="kl-cendrawasih" />
       </div>
@@ -194,26 +188,6 @@ export function KelirCouple({ wedding }: { wedding: Wedding }) {
             <b>{bp}</b>
           </p>
         </div>
-      </Reveal>
-      <div className="kl-rusa">
-        <Img src="kl-rusa" />
-      </div>
-    </section>
-  );
-}
-
-/* ───────────── Selingan: pertunjukan wayang ───────────── */
-export function KelirInterlude() {
-  return (
-    <section className="sx-sec kl-inter">
-      <div className="kl-inter-doves">
-        <Img src="kl-merpati" />
-      </div>
-      <Reveal variant="zoom">
-        <Img src="kl-kelir" className="kl-kelir" />
-      </Reveal>
-      <Reveal variant="up" delay={200}>
-        <p className="kl-inter-text">Ngunduh berkah, nyawiji ing tresna</p>
       </Reveal>
     </section>
   );

@@ -36,8 +36,8 @@ export const sceneTemplates: SceneTemplate[] = [
     tagline: "Lukisan lama bernuansa mauve, wayang & gunungan — 3D Motion",
     scene: "kelir",
     openingLabel: "3D Motion · gunungan terpilin ala dalang",
-    titleAt: 3400,
-    unlockAt: 9800,
+    titleAt: 7200,
+    unlockAt: 13600,
   },
   {
     kind: "scene",
