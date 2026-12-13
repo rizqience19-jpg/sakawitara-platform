@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Contoh Gaya Garis Tebal</title>
+<style>html,body{margin:0;background:#111}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Contoh gaya "kartun garis tebal" untuk Kisah Nyempil: warna datar, garis hitam tebal,
+// wajah ekspresif, papan nama, label pembicara + subtitle per kalimat.
+// ?a=0|1|2 → adegan contoh
+const A=+(new URLSearchParams(location.search).get('a')||0);
+const cv=document.getElementById('c'),g=cv.getContext('2d');g.scale(1080/450,1920/800);
+const TAU=Math.PI*2,INK='#16161a',LW=3.2;
+const fillLine=(path,fill,lw=LW)=>{g.beginPath();path();if(fill){g.fillStyle=fill;g.fill()}g.lineWidth=lw;g.strokeStyle=INK;g.lineJoin='round';g.lineCap='round';g.stroke()};
+const rrect=(x,y,w,h,r,fill,lw)=>fillLine(()=>g.roundRect(x,y,w,h,r),fill,lw);
+const oval=(x,y,rx,ry,fill,lw)=>fillLine(()=>g.ellipse(x,y,rx,ry,0,0,TAU),fill,lw);
+const garis=(pts,lw=LW)=>{g.beginPath();g.moveTo(...pts[0]);for(const p of pts.slice(1))g.lineTo(...p);g.lineWidth=lw;g.strokeStyle=INK;g.lineCap='round';g.lineJoin='round';g.stroke()};
+const kurva=(x0,y0,cx,cy,x1,y1,lw=LW)=>{g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(cx,cy,x1,y1);g.lineWidth=lw;g.strokeStyle=INK;g.lineCap='round';g.stroke()};
+const bayang=(fn)=>{g.save();g.globalAlpha=.13;g.fillStyle='#000';fn();g.restore()};
+const teks=(s,x,y,size,c,wt=900,al='center')=>{g.font=`${wt} ${size}px system-ui, sans-serif`;g.textAlign=al;g.textBaseline='middle';g.fillStyle=c;g.fillText(s,x,y)};
+
+// ---------- tokoh: kepala ----------
+// ekspresi: tidur | kaget | datar | senyum | khawatir
+function kepala(x,y,s,o){g.save();g.translate(x,y);g.scale(s,s);
+  const kulit=o.kulit||'#f1c9a0';
+  if(o.jilbab){fillLine(()=>{g.moveTo(-58,10);g.quadraticCurveTo(-64,-80,0,-84);g.quadraticCurveTo(64,-80,58,10);g.quadraticCurveTo(50,70,0,74);g.quadraticCurveTo(-50,70,-58,10)},o.jilbab)}
+  // wajah agak lonjong miring, khas gaya ini
+  fillLine(()=>{g.moveTo(-44,-30);g.quadraticCurveTo(-46,40,-8,58);g.quadraticCurveTo(30,64,44,30);g.quadraticCurveTo(52,-20,40,-46);g.quadraticCurveTo(0,-64,-44,-30)},kulit);
+  if(!o.jilbab){ // rambut jabrik
+    fillLine(()=>{g.moveTo(-48,-20);g.quadraticCurveTo(-56,-70,-10,-76);g.lineTo(0,-62);g.lineTo(14,-78);g.lineTo(22,-60);g.quadraticCurveTo(52,-66,48,-30);g.quadraticCurveTo(40,-44,24,-44);g.lineTo(14,-30);g.lineTo(6,-46);g.quadraticCurveTo(-24,-46,-30,-24);g.quadraticCurveTo(-40,-34,-48,-20)},o.rambut||'#2a2320');
+    oval(-46,8,9,13,kulit)}
+  const e=o.ekspresi;
+  if(e==='tidur'){kurva(-30,-4,-18,4,-6,-4);kurva(8,-6,20,2,32,-6);kurva(-8,30,6,24,18,32);fillLine(()=>{g.moveTo(2,-2);g.quadraticCurveTo(-4,18,6,20);g.quadraticCurveTo(14,20,12,12)},null,2.6)}
+  else if(e==='kaget'){oval(-18,-6,8,10,'#fff',2.6);oval(20,-6,8,10,'#fff',2.6);oval(-18,-5,3,4,INK,1);oval(20,-5,3,4,INK,1);kurva(-28,-22,-18,-28,-8,-22,2.6);kurva(10,-22,20,-28,30,-22,2.6);oval(2,32,8,10,'#7a2a2a',2.6);fillLine(()=>{g.moveTo(2,0);g.quadraticCurveTo(-2,14,8,14)},null,2.4)}
+  else if(e==='khawatir'){garis([[-26,-4],[-12,-4]],3);garis([[10,-4],[24,-4]],3);kurva(-28,-18,-18,-24,-8,-16,2.6);kurva(8,-16,18,-24,28,-18,2.6);kurva(-8,34,4,28,16,34,2.8);fillLine(()=>{g.moveTo(2,0);g.quadraticCurveTo(-2,14,8,14)},null,2.4)}
+  else if(e==='senyum'){kurva(-26,-2,-18,-10,-10,-2,3);kurva(10,-2,18,-10,26,-2,3);kurva(-12,26,4,40,20,26,3);fillLine(()=>{g.moveTo(2,0);g.quadraticCurveTo(-2,14,8,14)},null,2.4);g.globalAlpha=.35;oval(-28,16,8,5,'#ff8a8a',0);oval(32,16,8,5,'#ff8a8a',0);g.globalAlpha=1}
+  else{garis([[-26,-4],[-12,-4]],3.4);garis([[10,-4],[24,-4]],3.4);garis([[-6,32],[16,30]],3);fillLine(()=>{g.moveTo(2,0);g.quadraticCurveTo(-2,14,8,14)},null,2.4)}
+  if(o.keringat){fillLine(()=>{g.moveTo(46,-30);g.quadraticCurveTo(54,-14,46,-10);g.quadraticCurveTo(38,-14,46,-30)},'#9ad6f2',2.2)}
+  g.restore()}
+// ---------- tokoh: badan (kemeja + papan nama) ----------
+function badan(x,y,s,o){g.save();g.translate(x,y);g.scale(s,s);const baju=o.baju||'#3f6fc4';
+  fillLine(()=>{g.moveTo(-90,170);g.quadraticCurveTo(-96,20,-40,0);g.lineTo(40,0);g.quadraticCurveTo(96,20,90,170);g.closePath()},baju);
+  bayang(()=>{g.beginPath();g.ellipse(-50,70,26,60,0,0,TAU);g.fill()});
+  fillLine(()=>{g.moveTo(-34,0);g.lineTo(-6,26);g.lineTo(-20,40);g.lineTo(-44,8);g.closePath()},o.kerah||'#5f8fe0',2.6);
+  fillLine(()=>{g.moveTo(34,0);g.lineTo(6,26);g.lineTo(20,40);g.lineTo(44,8);g.closePath()},o.kerah||'#5f8fe0',2.6);
+  garis([[0,26],[0,170]],2.6);for(let i=0;i<3;i++)oval(6,52+i*36,3.4,3.4,'#e8eef8',1.6);
+  if(o.nama){rrect(-74,60,62,26,5,'#fff',2.6);teks(o.nama,-43,74,15,INK,900)}
+  if(o.lengan!==false){fillLine(()=>g.roundRect(-112,20,40,130,20),baju);fillLine(()=>g.roundRect(72,20,40,130,20),o.lenganKanan||baju);oval(-92,156,16,14,o.kulit||'#f1c9a0');oval(92,156,16,14,o.kulit||'#f1c9a0')}
+  g.restore()}
+function hp(x,y,s,rot,nyala){g.save();g.translate(x,y);g.rotate(rot);g.scale(s,s);rrect(-24,-44,48,88,9,'#2a2a30');rrect(-19,-36,38,68,5,nyala?'#9ad0ff':'#3a3a44',2);
+  if(nyala){for(let i=0;i<3;i++){g.globalAlpha=.8;rrect(-14,-30+i*20,28,14,3,'#fff',1.4)}g.globalAlpha=1}g.restore()}
+// getar HP
+function getar(x,y){for(const d of [-1,1]){garis([[x+d*36,y-16],[x+d*44,y-6],[x+d*36,y+4]],2.6);garis([[x+d*46,y-22],[x+d*56,y-6],[x+d*46,y+10]],2.6)}}
+
+// ---------- label pembicara + subtitle per kalimat ----------
+function subtitle(label,kalimat,warna){const y=630;g.font='900 14px system-ui, sans-serif';const lw=g.measureText(label).width+28;
+  rrect(225-lw/2,y-44,lw,26,9,warna,2.4);teks(label,225,y-31,14,'#fff',900);
+  g.font='900 25px system-ui, sans-serif';g.lineWidth=7;g.strokeStyle=INK;g.lineJoin='round';g.textAlign='center';g.textBaseline='middle';
+  const kata=kalimat.split(' ');let baris=[''];for(const k of kata){const c=(baris[baris.length-1]+' '+k).trim();if(g.measureText(c).width>390)baris.push(k);else baris[baris.length-1]=c}
+  baris.forEach((b,i)=>{g.strokeText(b,225,y+i*32);g.fillStyle='#fff';g.fillText(b,225,y+i*32)})}
+function watermark(){g.save();g.globalAlpha=.55;teks('Kisah Nyempil',430,108,13,'#3a3a44',800,'right');g.restore()}
+
+// ---------- adegan ----------
+function adegan0(){ // tidur, HP bergetar di bantal
+  g.fillStyle='#dfe6ee';g.fillRect(0,0,450,800);for(let i=0;i<6;i++)garis([[i*90+20,0],[i*90+10,800]],1.2);
+  rrect(20,150,410,250,40,'#f6f7fb');bayang(()=>{g.beginPath();g.ellipse(215,290,120,60,0,0,TAU);g.fill()});
+  garis([[66,215],[96,235],[66,255]],3);garis([[380,255],[350,275],[380,295]],3);
+  badan(215,360,1.05,{nama:'ADIT',baju:'#e8833a',kerah:'#f4a462',lenganKanan:'#e8833a',lengan:false});
+  kepala(215,290,1.25,{ekspresi:'tidur'});
+  fillLine(()=>{g.rect(-20,540,490,300)},'#c9d4e8',3);garis([[0,540],[450,540]],3.4);
+  hp(380,470,1,-.35,true);getar(380,470);
+  subtitle('Narator','Jam tiga pagi, HP Adit nggak berhenti bunyi.','#b9843a');watermark()}
+function adegan1(){ // kaget lihat HP di meja
+  g.fillStyle='#f3e7d4';g.fillRect(0,0,450,800);rrect(300,90,120,150,6,'#a8d4f0');garis([[360,90],[360,240]],3);garis([[300,165],[420,165]],3);
+  rrect(30,110,90,110,4,'#fff6e0');rrect(30,110,90,28,4,'#d8503a');teks('TGL',75,124,14,'#fff',900);teks('25',75,180,40,INK,900);
+  badan(200,330,1.0,{nama:'ADIT',baju:'#e8833a',kerah:'#f4a462'});kepala(200,240,1.2,{ekspresi:'kaget',keringat:true});
+  fillLine(()=>{g.rect(-20,470,490,30)},'#a8784a',3.2);fillLine(()=>{g.rect(-20,500,490,320)},'#e6d2b8',3);
+  hp(292,430,1.15,.15,true);
+  for(let i=0;i<3;i++)garis([[150+i*50,130],[146+i*50,108]],3);
+  subtitle('Adit','Hah? Kok saldonya tinggal tiga ribu?!','#3f6fc4');watermark()}
+function adegan2(){ // ibu & adit di meja makan
+  g.fillStyle='#e6eedf';g.fillRect(0,0,450,800);rrect(150,70,150,110,8,'#fff');teks('🕰️',225,125,48,'#000',400);
+  badan(110,360,.9,{baju:'#7b5cc4',kerah:'#9c84dc',kulit:'#e8b890'});kepala(110,280,1.05,{ekspresi:'khawatir',jilbab:'#c0587a',kulit:'#e8b890'});
+  badan(330,360,.9,{nama:'ADIT',baju:'#e8833a',kerah:'#f4a462'});kepala(330,280,1.05,{ekspresi:'datar'});
+  fillLine(()=>{g.rect(-20,470,490,30)},'#a8784a',3.2);fillLine(()=>{g.rect(-20,500,490,320)},'#d8e2cc',3);
+  oval(225,462,46,12,'#fff',2.8);oval(225,456,30,8,'#f2c94a',2);
+  subtitle('Ibu','Le, kamu kenapa? Dari subuh kok diam terus?','#c0587a');watermark()}
+document.fonts.ready.then(()=>{[adegan0,adegan1,adegan2][A]();window.SIAP=true});
+</script></body></html>
