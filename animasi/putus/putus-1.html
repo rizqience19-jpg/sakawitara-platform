@@ -696,7 +696,7 @@ function chatG(msgs,t,dt,o={}){const x=50,y=o.y??60,w=350,h=o.h??410;rrect(x,y,w
 
 // ---------- subtitle kalimat + label pembicara ----------
 const WARNA_LABEL={Narator:'#b9843a',Fery:'#3f6fc4',Ayang:'#d8407a'};
-function subKalimat(label,kal,k){if(k<=0||!kal)return;const y=650;g.save();g.globalAlpha=clamp(k*3);g.font='900 14px system-ui, sans-serif';const lw=g.measureText(label).width+28;
+function subKalimat(label,kal,k){if(k<=0||!kal)return;g.font='900 25px system-ui, sans-serif';const nb=Math.ceil(g.measureText(kal).width/380);const y=650-Math.max(0,nb-2)*31;g.save();g.globalAlpha=clamp(k*3);g.font='900 14px system-ui, sans-serif';const lw=g.measureText(label).width+28;
   rrect(225-lw/2,y-46,lw,26,9,WARNA_LABEL[label]||'#555',2.4);teks(label,225,y-33,14,'#fff',900);
   g.font='900 25px system-ui, sans-serif';g.lineWidth=7;g.strokeStyle=INK;g.lineJoin='round';g.textAlign='center';g.textBaseline='middle';
   const kata=kal.split(' ');const baris=[''];for(const kk of kata){const c=(baris[baris.length-1]+' '+kk).trim();if(g.measureText(c).width>400)baris.push(kk);else baris[baris.length-1]=c}
