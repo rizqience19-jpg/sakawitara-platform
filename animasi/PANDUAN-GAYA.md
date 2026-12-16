@@ -110,3 +110,8 @@ Nada: santai, lucu, sedikit dramatis; edukasinya jelas dan benar. Tokoh, nama, d
 5. Cocokkan waktu: `silencedetect` (`noise=-38dB`, `d=0.12`), pilih jeda yang paling sesuai dengan panjang tiap baris, lalu periksa baris dengan kecepatan janggal (< 10 atau > 22 huruf/detik) dan perbaiki manual. Isi `TIMES`.
 6. Render final: `node animasi/render.js animasi/output/<judul>.mp4 animasi/<narasi>.mp3 1080 30`; cek beberapa bingkai bahwa caption sesuai kata.
 7. Musik latar & efek suara ditambahkan pengguna sendiri (CapCut).
+
+## Masukan terbaru (Des 2026)
+- **Pembuka:** jangan lagi "Halo, penonton setia Kisah Nyempil…" + kartu profil nama/asal. Langsung hook pertanyaan ("Kalau kamu ngegym tiga bulan, apa yang sebenarnya terjadi…?") dengan visual sebelum/sesudah, lalu tokoh dikenalkan singkat ("Ini Galih…") dengan label nama kecil.
+- **Garis hitam:** gambar diberi garis tepi hitam tebal (gaya kartun). Mesin chibi: `window.GARIS=true` + `OL()` di `rr`/`el`/`ln` (lihat `gym/`).
+- **Singkatan di narasi ditulis seperti diucapkan:** "hape" (bukan "HP", dibaca "handphone"). Cek singkatan lain juga sebelum membuat suara.
